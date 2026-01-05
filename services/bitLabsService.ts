@@ -1,10 +1,8 @@
-
 import { BitLabsConfig, Offer } from "../types";
 import { auth } from "./authService";
 
 /**
  * SERVICE FRAMEWORK FOR BITLABS INTEGRATION
- * Documentation: https://developers.bitlabs.ai/
  * This service manages the connection between Big Bucks and the BitLabs Offer Wall.
  */
 
@@ -21,8 +19,12 @@ export class BitLabsService {
    */
   public getIframeUrl(): string {
     const user = auth.getCurrentUser();
-    // Use the logged-in user's ID, or a guest fallback for preview
     const uid = user ? user.id : 'guest_preview_user';
+    
+    // Fallback if the key is still the placeholder
+    if (this.config.apiKey === "YOUR_BITLABS_TOKEN") {
+      return ""; 
+    }
     
     const baseUrl = `https://web.bitlabs.ai/?token=${this.config.apiKey}&uid=${uid}`;
     const tagsParam = this.config.tags ? `&tags=${this.config.tags.join(',')}` : '';
@@ -30,9 +32,6 @@ export class BitLabsService {
     return `${baseUrl}${tagsParam}`;
   }
 
-  /**
-   * Framework for Direct API access to get specific surveys/offers.
-   */
   public async fetchDirectSurveys(): Promise<Offer[]> {
     return [
       {
@@ -43,22 +42,22 @@ export class BitLabsService {
         provider: 'BitLabs',
         category: 'Survey',
         difficulty: 'Easy',
-        imageUrl: 'https://picsum.photos/seed/survey1/200/200'
+        imageUrl: 'https://picsum.photos/seed/survey1/400/200'
       }
     ];
   }
 
   public async checkAvailability(): Promise<boolean> {
-    return true;
+    return this.config.apiKey !== "YOUR_BITLABS_TOKEN";
   }
 }
 
 /**
  * GLOBAL INSTANCE
- * Note: The Gemini API key is handled automatically by the platform via process.env.API_KEY.
- * For BitLabs, replace "YOUR_BITLABS_TOKEN" with your actual BitLabs API token below.
+ * IMPORTANT: Replace "YOUR_BITLABS_TOKEN" with your real BitLabs token from their dashboard.
+ * The Gemini key you provided is handled via process.env.API_KEY in geminiService.ts.
  */
 export const bitLabs = new BitLabsService({
-  apiKey: "YOUR_BITLABS_TOKEN", // <--- Put your BITLABS key here when ready
+  apiKey: "YOUR_BITLABS_TOKEN", 
   uid: "dynamic",
 });
