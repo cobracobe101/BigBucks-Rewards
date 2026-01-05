@@ -1,0 +1,7 @@
+{
+  "name": "Big Bucks Rewards",
+  "description": "A high-performance rewards platform where users complete tasks and surveys to earn 'Big Bucks'. Features integrated offer wall skeletons and AI-powered task optimization.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
