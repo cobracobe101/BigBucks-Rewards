@@ -2,7 +2,8 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { Offer } from "../types";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
+// Always use process.env.API_KEY for Gemini AI features
+const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
 export const getAIPersonalization = async (userName: string, availableOffers: Offer[]) => {
   const prompt = `User ${userName} is looking for the best rewards. Here are available offers: ${JSON.stringify(availableOffers)}. 

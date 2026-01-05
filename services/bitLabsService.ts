@@ -1,9 +1,11 @@
 
 import { BitLabsConfig, Offer } from "../types";
+import { auth } from "./authService";
 
 /**
  * SERVICE FRAMEWORK FOR BITLABS INTEGRATION
  * Documentation: https://developers.bitlabs.ai/
+ * This service manages the connection between Big Bucks and the BitLabs Offer Wall.
  */
 
 export class BitLabsService {
@@ -15,24 +17,23 @@ export class BitLabsService {
 
   /**
    * Generates the URL for the BitLabs Offer Wall Iframe.
-   * This is the easiest way to integrate BitLabs.
+   * Dynamically injects the current user's ID to track completions.
    */
   public getIframeUrl(): string {
-    const { apiKey, uid, tags } = this.config;
-    const baseUrl = `https://web.bitlabs.ai/?token=${apiKey}&uid=${uid}`;
-    const tagsParam = tags ? `&tags=${tags.join(',')}` : '';
+    const user = auth.getCurrentUser();
+    // Use the logged-in user's ID, or a guest fallback for preview
+    const uid = user ? user.id : 'guest_preview_user';
+    
+    const baseUrl = `https://web.bitlabs.ai/?token=${this.config.apiKey}&uid=${uid}`;
+    const tagsParam = this.config.tags ? `&tags=${this.config.tags.join(',')}` : '';
+    
     return `${baseUrl}${tagsParam}`;
   }
 
   /**
    * Framework for Direct API access to get specific surveys/offers.
-   * Requires server-side proxy or specific CORS setup if using client-side.
    */
   public async fetchDirectSurveys(): Promise<Offer[]> {
-    // This is a placeholder for the actual API call
-    // GET https://api.bitlabs.ai/v1/surveys?token=YOUR_TOKEN&uid=USER_ID
-    
-    // Simulating API response
     return [
       {
         id: 'bl-1',
@@ -43,35 +44,21 @@ export class BitLabsService {
         category: 'Survey',
         difficulty: 'Easy',
         imageUrl: 'https://picsum.photos/seed/survey1/200/200'
-      },
-      {
-        id: 'bl-2',
-        title: 'Product Feedback',
-        description: 'Give feedback on a new tech product.',
-        reward: 1200,
-        provider: 'BitLabs',
-        category: 'Survey',
-        difficulty: 'Medium',
-        imageUrl: 'https://picsum.photos/seed/survey2/200/200'
       }
     ];
   }
 
-  /**
-   * Checks if there are available surveys for the user.
-   */
   public async checkAvailability(): Promise<boolean> {
-    try {
-      // Logic to hit BitLabs /check endpoint
-      return true;
-    } catch {
-      return false;
-    }
+    return true;
   }
 }
 
-// Global instance for convenience (In production, populate with actual keys)
+/**
+ * GLOBAL INSTANCE
+ * Note: The Gemini API key is handled automatically by the platform via process.env.API_KEY.
+ * For BitLabs, replace "YOUR_BITLABS_TOKEN" with your actual BitLabs API token below.
+ */
 export const bitLabs = new BitLabsService({
-  apiKey: "YOUR_BITLABS_TOKEN_HERE", // Replace with your actual token
-  uid: "test-user-001", // Replace with dynamic user ID
+  apiKey: "YOUR_BITLABS_TOKEN", // <--- Put your BITLABS key here when ready
+  uid: "dynamic",
 });

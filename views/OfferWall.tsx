@@ -76,4 +76,16 @@ const OfferWall: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {[1,2,3,4,5,6].map(i => (
             <div key={i} className="bg-gray-950 p-8 rounded-3xl border border-emerald-900/20 shadow-xl overflow-hidden relative">
-                <div className="w-full h-40 bg-emerald-950/20 border border-emerald-900
+                <div className="w-full h-40 bg-emerald-950/20 border border-emerald-900/30 rounded-2xl mb-6 animate-pulse"></div>
+                <div className="h-4 w-3/4 bg-emerald-950/30 rounded-lg mb-4 animate-pulse"></div>
+                <div className="h-4 w-1/2 bg-emerald-950/30 rounded-lg mb-8 animate-pulse"></div>
+                <div className="h-14 w-full bg-emerald-950/40 rounded-2xl animate-pulse"></div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default OfferWall;
